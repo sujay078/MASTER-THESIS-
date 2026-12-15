@@ -6,6 +6,8 @@ How much of a conversation can an assistant discard before it knows the next que
 
 [Dissertation PDF](Dissertation.pdf) · [Editable Word document](Dissertation.docx) · [Dashboard preview](Dashboard.png) · [Interactive dashboard file](index.html) · [Research code](memory_study.py) · [Replication guide](REPRODUCTION.md)
 
+The illustrated edition includes 24 figures and 21 numbered tables. See pages 16 and 22–31 for the experimental design, architecture and decision paths. The dashboard appears on page 39 and in Appendix D.
+
 ## Explore the dashboard
 
 [Download the standalone dashboard](https://raw.githubusercontent.com/sujay078/MASTER-THESIS-/main/index.html). Save the page as **index.html** and open the saved file in a browser. If GitHub shows the HTML source, use the download button in [the file view](https://github.com/sujay078/MASTER-THESIS-/blob/main/index.html). The dashboard needs no server, sign-in or remote data.
@@ -13,6 +15,8 @@ How much of a conversation can an assistant discard before it knows the next que
 ![S-Cleaned results under hybrid search at half storage](Dashboard.png)
 
 Start with S-Cleaned and the 50% cap. Read down the rows to compare policies. Change the search method to compare rankers on the same store. Oracle has at most six sessions, so every surviving session is selected under the ten-session rule.
+
+Use the question filter to see how the denominator changes across tasks. The Relay Neural shortcut selects Relay Credit with hybrid search at 50%. The reader table is a processing snapshot from 15 December 2026. A pending request has no answer rating.
 
 ## Findings
 
