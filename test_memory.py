@@ -39,13 +39,15 @@ class Study(unittest.TestCase):
         a["question_id"]="test_abs"
         self.assertIsNone(m.evaluate([a],"Core",50,"BM25")["recovered_pct"])
     def test_aggregates(self):
-        data=json.loads(Path(__file__).with_name("Aggregates.json").read_bytes())
-        self.assertEqual(data["hashes"],2188)
-        for k,r in data["metrics"].items():
-            s,c,b,mode,p=k.split("|")
-            self.assertLessEqual(r["got"],r["ret"]+1e-8)
-            self.assertLessEqual(r["fitgot"],r["got"]+1e-8)
-            if p!="Store":self.assertGreaterEqual(r["save"]+1e-8,100-int(b))
-            if s=="Oracle":self.assertAlmostEqual(r["ret"],r["got"])
-            if c=="all":self.assertEqual((r["n"],r["e"]),(120,116))
-if __name__=="__main__":unittest.main()
+        data = json.loads(Path(__file__).with_name("Aggregates.json").read_bytes())
+        for label, count in zip(("benchmark","development","remaining","retrospective"),(470,116,354,219)):
+            self.assertEqual(len(data[label]),18)
+            for row in data[label].values():
+                self.assertEqual(row["eligible"],count)
+                self.assertLessEqual(row["after"],row["before"])
+                self.assertLessEqual(row["before"],row["retained"])
+        self.assertEqual(data["benchmark"]["Fusion|Core"]["before"],91.66)
+        self.assertEqual(data["retrospective"]["Fusion|Core"]["before"],92.27)
+
+if __name__=="__main__":
+    unittest.main()

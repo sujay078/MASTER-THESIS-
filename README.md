@@ -1,44 +1,36 @@
 # Smart Data Minimisation for Memory-Enabled AI Assistants
 
-**Sujay Pari** · MSc Data Science, Artificial Intelligence and Digital Business · GISMA University of Applied Sciences · December 2026
+**Sujay Pari** · M599 MSc dissertation · GISMA University of Applied Sciences · December 2026
 
-How much of a conversation can an assistant discard before it knows the next question? This study tracks the evidence that survives a storage limit, the evidence that search finds, and the requests that fit the reader.
+[Read the dissertation](Dissertation.pdf) · [Word edition](Dissertation.docx) · [Interactive dashboard](index.html) · [Verify the results](REPRODUCTION.md)
 
-[Dissertation PDF](Dissertation.pdf) · [Editable Word document](Dissertation.docx) · [Dashboard preview](Dashboard.png) · [Interactive dashboard file](index.html) · [Research code](memory_study.py) · [Replication guide](REPRODUCTION.md)
+How much evidence remains available when a conversation must be shortened before the next question is known? Six retention policies were evaluated on the same 500 LongMemEval questions. Storage was measured across all histories. Evidence was scored on the 470 questions with annotated text.
 
-The illustrated edition includes 24 figures and 21 numbered tables. See pages 16 and 22–31 for the experimental design, architecture and decision paths. The dashboard appears on page 39 and in Appendix D.
+## Main finding
 
-## Explore the dashboard
+Under a 50% storage allowance on S-Cleaned, Relay Core saved **50.19% of bytes** and retained **96.24% of annotated evidence**. The full store recovered the most evidence before the input check. Core led when requests exceeding 32,256 input tokens were refused and scored zero.
 
-[Download the standalone dashboard](https://raw.githubusercontent.com/sujay078/MASTER-THESIS-/main/index.html). Save the page as **index.html** and open the saved file in a browser. If GitHub shows the HTML source, use the download button in [the file view](https://github.com/sujay078/MASTER-THESIS-/blob/main/index.html). The dashboard needs no server, sign-in or remote data.
+| Search | Full store before | Core before | Full store after | Core after |
+|---|---:|---:|---:|---:|
+| BM25 | 95.14% | 90.38% | 87.59% | 90.38% |
+| MiniLM | 92.38% | 90.85% | 89.62% | 90.85% |
+| Hybrid | 97.19% | 91.66% | 89.20% | 91.66% |
 
-![S-Cleaned results under hybrid search at half storage](Dashboard.png)
+These scores measure evidence coverage. Answer correctness was outside the evaluation.
 
-Start with S-Cleaned and the 50% cap. Read down the rows to compare policies. Change the search method to compare rankers on the same store. Oracle has at most six sessions, so every surviving session is selected under the ten-session rule.
+## Explore the results
 
-Use the question filter to see how the denominator changes across tasks. The Relay Neural shortcut selects Relay Credit with hybrid search at 50%. The reader table is a processing snapshot from 15 December 2026. A pending request has no answer rating.
+Download [index.html](index.html) using the raw file download button and open it locally in a browser. This is the standalone dashboard named in Appendix D, published here as index.html. It works offline. The initial view corresponds to Table 5, with hybrid search selected.
 
-## Findings
+![Half-storage S-Cleaned results across the full benchmark](Dashboard.png)
 
-The original whole-session comparison covered 500 S-Cleaned histories. At half storage, Smart retained 59.81% of annotated text and FIFO retained 56.03% on 470 eligible histories. Both answered 26 of the same 106 valid questions correctly in the earlier assisted researcher review.
+## How the sample was used
 
-The matched extension uses the same 120 question identifiers in each view, including four abstention cases. The following percentages are mean annotated evidence recovered across the 116 eligible S-Cleaned questions at the main limit, before checking context length.
+The 120 development questions and 380 other questions make up the same benchmark. Section 5.4 examines 219 eligible questions after excluding known Relay comparisons and initial pilots. Core retained 98.17% of evidence in this retrospective check. Previous benchmark-wide analyses limit claims about independent validation.
 
-| Policy | BM25 | MiniLM | Hybrid |
-| --- | ---: | ---: | ---: |
-| Full store (uncapped) | 94.32% | 91.94% | 97.87% |
-| Static FIFO | 57.06% | 56.65% | 58.79% |
-| Smart | 54.90% | 53.62% | 54.49% |
-| Relay Core | 86.13% | 87.28% | 85.93% |
-| Relay Credit | 81.66% | 77.92% | 83.59% |
+## Research materials
 
-Relay Neural is Relay Credit with hybrid search. Core is the leading restricted candidate for a fresh answer review in this comparison. The extension measures evidence availability and reader feasibility. It has no new human accuracy scores.
-
-## Materials
-
-- [Aggregates.json](Aggregates.json) contains grouped metrics, paired differences and question counts.
-- [memory_study.py](memory_study.py) implements the five retention policies and three searches for local benchmark files.
-- [test_memory.py](test_memory.py) uses constructed fixtures and checks aggregate consistency.
-- [REPRODUCTION.md](REPRODUCTION.md) explains the controls, dependencies, denominators and limits on exact replication.
-
-The public edition omits the student identifier. No source transcripts, formatted requests, generated answers, individual ratings or private review keys are distributed. The original dataset is available from [LongMemEval-Cleaned](https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned).
+- [Scores.zip](Scores.zip) contains 48,000 numerical records, a question allocation map and the archived summary for the supplementary controls. No conversation text is distributed.
+- [Aggregates.json](Aggregates.json) reports the full and subset results for S-Cleaned at half storage. [verify.py](verify.py) reconstructs them from the archive.
+- [memory_study.py](memory_study.py) contains the portable five-policy implementation described in Appendix E. The six-policy numerical archive includes Dream V2. [test_memory.py](test_memory.py) checks constructed examples and reference values.
+- [Reproduction guide](REPRODUCTION.md) explains the metrics, dependencies and limits of the public materials.
