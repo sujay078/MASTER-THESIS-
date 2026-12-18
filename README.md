@@ -2,9 +2,24 @@
 
 **Sujay Pari** · M599 MSc dissertation · GISMA University of Applied Sciences · December 2026
 
-[Read the dissertation](Dissertation.pdf) · [Word edition](Dissertation.docx) · [Interactive dashboard](index.html) · [Verify the results](REPRODUCTION.md)
+[Final dissertation · 70-page PDF](Dissertation.pdf) · [Editable Word edition](Dissertation.docx) · [Interactive dashboard](index.html) · [Verify the results](REPRODUCTION.md)
 
 How much evidence remains available when a conversation must be shortened before the next question is known? Six retention policies were evaluated on the same 500 LongMemEval questions. Storage was measured across all histories. Evidence was scored on the 470 questions with annotated text.
+
+## Dissertation guide
+
+The final edition has six chapters. Printed page 1 follows ten preliminary pages, so it appears on page 11 in the PDF viewer.
+
+| Chapter | Title | Printed pages | PDF pages |
+|---|---|---:|---:|
+| 1 | Introduction | 1–4 | 11–14 |
+| 2 | Foundations | 5–8 | 15–18 |
+| 3 | Related Work | 9–11 | 19–21 |
+| 4 | Approach | 12–25 | 22–35 |
+| 5 | Evaluation and Results | 26–42 | 36–52 |
+| 6 | Conclusion | 43–45 | 53–55 |
+
+References occupy printed pages 46–48. Appendices A–G cover pages 49–60, including the dashboard in Appendix D, the replication protocol in Appendix E and the exploratory controls in Appendix G.
 
 ## Main finding
 
@@ -18,7 +33,7 @@ Under a 50% storage allowance on S-Cleaned, Relay Core saved **50.19% of bytes**
 
 These scores measure evidence coverage. Answer correctness was outside the evaluation.
 
-The [Word](Dissertation.docx) and [PDF](Dissertation.pdf) editions report exploratory paired intervals in Appendix E. After refusal, the intervals for Core minus the full store include zero for all three searches. The observed lead therefore does not establish a general advantage. The [replication guide](REPRODUCTION.md) gives the calculation and identifies the 30 reserved questions discussed in Section 6.6.
+Section 5.1 reports the main comparison. Section 4.7 describes the paired analysis and Appendix E reports the exploratory intervals. After refusal, the intervals for Core minus the full store include zero for all three searches. The observed lead therefore does not establish a general advantage. The [replication guide](REPRODUCTION.md) gives the calculation and identifies the 30 reserved questions discussed in Section 5.18.
 
 ## Explore the results
 
