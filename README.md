@@ -8,7 +8,7 @@ How much evidence remains available when a conversation must be shortened before
 
 ## Dissertation guide
 
-The six chapters contain 15,562 words, including headings, captions and tables. The PDF opens with ten preliminary pages, so printed page 1 is PDF page 11.
+The six chapters contain 15,557 words, including headings, captions and tables. The PDF opens with ten preliminary pages, so printed page 1 is PDF page 11.
 
 | Chapter | Title | Printed pages | PDF pages |
 |---|---|---:|---:|
