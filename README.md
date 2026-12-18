@@ -8,18 +8,18 @@ How much evidence remains available when a conversation must be shortened before
 
 ## Dissertation guide
 
-The final edition has six chapters. Printed page 1 follows ten preliminary pages, so it appears on page 11 in the PDF viewer.
+The six chapters contain 15,562 words, including headings, captions and tables. The PDF opens with ten preliminary pages, so printed page 1 is PDF page 11.
 
 | Chapter | Title | Printed pages | PDF pages |
 |---|---|---:|---:|
-| 1 | Introduction | 1–4 | 11–14 |
-| 2 | Foundations | 5–8 | 15–18 |
-| 3 | Related Work | 9–11 | 19–21 |
-| 4 | Approach | 12–25 | 22–35 |
+| 1 | Introduction | 1–3 | 11–13 |
+| 2 | Foundations | 4–7 | 14–17 |
+| 3 | Related Work | 8–10 | 18–20 |
+| 4 | Approach | 11–25 | 21–35 |
 | 5 | Evaluation and Results | 26–42 | 36–52 |
-| 6 | Conclusion | 43–45 | 53–55 |
+| 6 | Conclusion | 43–44 | 53–54 |
 
-References occupy printed pages 46–48. Appendices A–G cover pages 49–60, including the dashboard in Appendix D, the replication protocol in Appendix E and the exploratory controls in Appendix G.
+References occupy printed pages 45–48 (PDF pages 55–58). Appendices A–G cover printed pages 49–60 (PDF pages 59–70), including the dashboard in Appendix D, the replication protocol in Appendix E and the exploratory controls in Appendix G.
 
 ## Main finding
 
