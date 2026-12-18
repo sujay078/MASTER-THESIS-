@@ -18,6 +18,8 @@ Under a 50% storage allowance on S-Cleaned, Relay Core saved **50.19% of bytes**
 
 These scores measure evidence coverage. Answer correctness was outside the evaluation.
 
+The [Word](Dissertation.docx) and [PDF](Dissertation.pdf) editions report exploratory paired intervals in Appendix E. After refusal, the intervals for Core minus the full store include zero for all three searches. The observed lead therefore does not establish a general advantage. The [replication guide](REPRODUCTION.md) gives the calculation and identifies the 30 reserved questions discussed in Section 6.6.
+
 ## Explore the results
 
 Download [index.html](index.html) using the raw file download button and open it locally in a browser. This is the standalone dashboard named in Appendix D, published here as index.html. It works offline. The initial view corresponds to Table 5, with hybrid search selected.

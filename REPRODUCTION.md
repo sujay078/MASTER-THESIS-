@@ -28,7 +28,7 @@ Appendix_G_summary.txt preserves the original supplementary output. The labels a
 
 ## Implementation scope
 
-The frozen numerical export is the source for Table 5 and the dashboard. The portable implementation covers the full store, FIFO, Smart, Relay Core and Relay Credit. Dream V2, prompt construction, model weights and raw conversations are outside this adaptation. Repository links pinned in the dissertation refer to the earlier implementation snapshot.
+The frozen numerical export is the source for Table 5 and the dashboard. The portable implementation covers the full store, FIFO, Smart, Relay Core and Relay Credit. Dream V2, prompt construction, model weights and raw conversations are outside this adaptation. The link on page ii opens the current repository. Appendix E pins the scores and guide to the original full-benchmark release at bddb143. The dissertation files on the main branch are the revised edition.
 
 Obtain the [benchmark files](https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned) separately. Keep data and generated files outside the public repository.
 
@@ -42,3 +42,43 @@ For MiniLM and Fusion, install NumPy and Hugging Face tokenizers. Supply a local
 python -m pip install numpy tokenizers
 python memory_study.py ../data/longmemeval_s_cleaned.json --policy Credit --mode Fusion --budget 50 --model ../models/MiniLM
 ```
+
+## Additional checks for the revised edition
+
+The development median in Table 14 uses all 120 hybrid Core inputs, including abstentions. The 30 reserved questions in Section 6.6 belong to the retrospective set of 219. They are distinct from the 30 earlier Relay pilots. All 30 have evidence. The following code runs from the repository root with NumPy installed and uses only the archived scores. The intervals in Appendix E are exploratory percentile intervals in percentage points.
+
+~~~python
+import csv
+import io
+import statistics
+import zipfile
+import numpy as np
+from verify import load, ROOT
+
+rows, subset = load()
+with zipfile.ZipFile(ROOT / "Scores.zip") as z:
+    with z.open("M599_380_Question_Map.csv") as f:
+        flags = csv.DictReader(io.TextIOWrapper(f, encoding="utf-8-sig"))
+        reserved = {int(r["index"]) for r in flags if r["reserved_from_earlier_Relay_30"] == "1"}
+assert len(reserved) == 30 and reserved <= subset
+for mode in ("BM25", "MiniLM", "Fusion"):
+    pairs = {}
+    for policy in ("Core", "Store"):
+        group = [r for r in rows if r["source"] == "S" and r["budget"] == "50"
+                 and r["method"] == policy and r["mode"] == mode]
+        if policy == "Core" and mode == "Fusion":
+            assert statistics.median(int(r["tokens"]) for r in group
+                                     if int(r["index"]) < 120) == 13222.5
+        pairs[policy] = {int(r["index"]): r for r in group if r["retrieved"] != ""}
+    ids = sorted(pairs["Core"])
+    assert len(ids) == 470 and ids == sorted(pairs["Store"])
+    for after in (False, True):
+        def score(row):
+            return 0.0 if after and row["overflow"] == "True" else 100 * float(row["retrieved"])
+        if mode == "BM25" and after:
+            for name in ("Store", "Core"):
+                print(name, "reserved", np.mean([score(pairs[name][i]) for i in reserved]))
+        delta = [score(pairs["Core"][i]) - score(pairs["Store"][i]) for i in ids]
+        means = np.random.default_rng(42).choice(delta, (10000, 470)).mean(axis=1)
+        print(mode, "after" if after else "before", np.percentile(means, [2.5, 97.5]))
+~~~
